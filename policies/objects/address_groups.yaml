@@ -1,0 +1,58 @@
+{
+  "address_groups": [
+    {
+      "name": "web_servers",
+      "description": "Public-facing web workloads in the DMZ.",
+      "owner": "platform-team",
+      "members": ["10.20.10.11/32", "10.20.10.12/32"]
+    },
+    {
+      "name": "app_servers",
+      "description": "Internal application servers.",
+      "owner": "app-team",
+      "members": ["10.20.20.21/32", "10.20.20.22/32"]
+    },
+    {
+      "name": "db_servers",
+      "description": "Database nodes for transactional systems.",
+      "owner": "data-team",
+      "members": ["10.20.30.31/32", "10.20.30.32/32"]
+    },
+    {
+      "name": "admin_hosts",
+      "description": "Bastion hosts and jump boxes for administrators.",
+      "owner": "secops-team",
+      "members": ["10.20.40.41/32", "10.20.40.42/32"]
+    },
+    {
+      "name": "monitoring_hosts",
+      "description": "Monitoring and observability collectors.",
+      "owner": "sre-team",
+      "members": ["10.20.40.51/32", "10.20.40.52/32"]
+    },
+    {
+      "name": "external_partners",
+      "description": "Approved partner source networks.",
+      "owner": "integration-team",
+      "members": ["198.51.100.0/24", "203.0.113.0/24"]
+    },
+    {
+      "name": "remote_vpn_users",
+      "description": "Remote users after VPN authentication.",
+      "owner": "identity-team",
+      "members": ["172.20.0.0/16"]
+    },
+    {
+      "name": "user_workstations",
+      "description": "Corporate endpoint subnets.",
+      "owner": "workplace-it",
+      "members": ["10.50.0.0/16"]
+    },
+    {
+      "name": "any_ipv4",
+      "description": "Any IPv4 address (used sparingly and audited).",
+      "owner": "security-governance",
+      "members": ["0.0.0.0/0"]
+    }
+  ]
+}

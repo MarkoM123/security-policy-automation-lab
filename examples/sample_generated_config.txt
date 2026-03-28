@@ -1,0 +1,30 @@
+SECURITY POLICY AUTOMATION OUTPUT
+ENVIRONMENT: prod
+GENERATED_AT_UTC: 2026-03-28T00:00:00Z
+
+ZONES
+-----
+zone app trust=trusted description="Application service tier hosting business logic."
+zone db trust=highly_trusted description="Data tier containing persistent storage systems."
+zone dmz trust=semi_trusted description="Public-facing services isolated from core workloads."
+zone internet trust=untrusted description="Untrusted external network boundary."
+zone mgmt trust=privileged description="Administrative network for operators and tooling."
+zone user_lan trust=semi_trusted description="Corporate user endpoint network segment."
+zone vpn trust=conditional_trust description="Remote access termination zone for authenticated users."
+
+SERVICES
+--------
+service api_https protocol=tcp port=8443 mgmt=false
+service dns protocol=udp port=53 mgmt=false
+service https protocol=tcp port=443 mgmt=false
+service ldap protocol=tcp port=389 mgmt=true
+service mysql protocol=tcp port=3306 mgmt=false
+service ntp protocol=udp port=123 mgmt=false
+service ssh protocol=tcp port=22 mgmt=true
+service syslog protocol=udp port=514 mgmt=false
+
+SECURITY RULES
+--------------
+rule 100 allow-internet-to-customer-portal-https action=allow src-zone=internet src-group=any_ipv4 dst-zone=dmz dst-group=web_servers service=https app=customer_portal log=true owner=web-security-team ruleset=inbound_rules tags=external-facing,baseline
+rule 120 allow-partner-to-metrics-api action=allow src-zone=internet src-group=external_partners dst-zone=dmz dst-group=web_servers service=api_https app=metrics_api log=true owner=integration-team ruleset=inbound_rules tags=partner-access,external-facing
+rule 130 deny-internet-management-ssh action=deny src-zone=internet src-group=any_ipv4 dst-zone=mgmt dst-group=admin_hosts service=ssh app=internal_admin log=true owner=secops-team ruleset=inbound_rules tags=management-protection

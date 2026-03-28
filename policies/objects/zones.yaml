@@ -1,0 +1,39 @@
+{
+  "zones": [
+    {
+      "name": "internet",
+      "description": "Untrusted external network boundary.",
+      "trust_level": "untrusted"
+    },
+    {
+      "name": "dmz",
+      "description": "Public-facing services isolated from core workloads.",
+      "trust_level": "semi_trusted"
+    },
+    {
+      "name": "app",
+      "description": "Application service tier hosting business logic.",
+      "trust_level": "trusted"
+    },
+    {
+      "name": "db",
+      "description": "Data tier containing persistent storage systems.",
+      "trust_level": "highly_trusted"
+    },
+    {
+      "name": "mgmt",
+      "description": "Administrative network for operators and tooling.",
+      "trust_level": "privileged"
+    },
+    {
+      "name": "vpn",
+      "description": "Remote access termination zone for authenticated users.",
+      "trust_level": "conditional_trust"
+    },
+    {
+      "name": "user_lan",
+      "description": "Corporate user endpoint network segment.",
+      "trust_level": "semi_trusted"
+    }
+  ]
+}

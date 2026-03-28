@@ -1,0 +1,60 @@
+{
+  "services": [
+    {
+      "name": "https",
+      "protocol": "tcp",
+      "port": 443,
+      "description": "Standard TLS web service.",
+      "management": false
+    },
+    {
+      "name": "ssh",
+      "protocol": "tcp",
+      "port": 22,
+      "description": "Secure administrative shell access.",
+      "management": true
+    },
+    {
+      "name": "dns",
+      "protocol": "udp",
+      "port": 53,
+      "description": "Domain name resolution service.",
+      "management": false
+    },
+    {
+      "name": "ntp",
+      "protocol": "udp",
+      "port": 123,
+      "description": "Time synchronization service.",
+      "management": false
+    },
+    {
+      "name": "mysql",
+      "protocol": "tcp",
+      "port": 3306,
+      "description": "MySQL database service.",
+      "management": false
+    },
+    {
+      "name": "ldap",
+      "protocol": "tcp",
+      "port": 389,
+      "description": "Directory query service.",
+      "management": true
+    },
+    {
+      "name": "api_https",
+      "protocol": "tcp",
+      "port": 8443,
+      "description": "TLS API endpoint for service integrations.",
+      "management": false
+    },
+    {
+      "name": "syslog",
+      "protocol": "udp",
+      "port": 514,
+      "description": "Log forwarding to centralized collectors.",
+      "management": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "applications": [
+    {
+      "name": "customer_portal",
+      "description": "External customer-facing web application.",
+      "owner": "digital-products",
+      "zones": ["dmz", "app", "db"],
+      "required_services": ["https", "api_https", "mysql"]
+    },
+    {
+      "name": "internal_admin",
+      "description": "Internal administration platform.",
+      "owner": "secops-team",
+      "zones": ["mgmt", "app"],
+      "required_services": ["https", "ssh"]
+    },
+    {
+      "name": "metrics_api",
+      "description": "Service exposing metrics data for integrations.",
+      "owner": "sre-team",
+      "zones": ["dmz", "app"],
+      "required_services": ["api_https", "ldap"]
+    },
+    {
+      "name": "remote_access",
+      "description": "Corporate remote access and productivity services.",
+      "owner": "workplace-it",
+      "zones": ["vpn", "user_lan", "internet"],
+      "required_services": ["https", "dns"]
+    }
+  ]
+}

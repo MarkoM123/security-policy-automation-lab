@@ -1,0 +1,33 @@
+# Example policy snippet showing one object and one rule entry.
+zones:
+  - name: dmz
+    description: Public-facing subnet tier.
+    trust_level: semi_trusted
+
+services:
+  - name: https
+    protocol: tcp
+    port: 443
+    description: TLS web traffic.
+    management: false
+
+address_groups:
+  - name: web_servers
+    description: DMZ web hosts.
+    owner: platform-team
+    members:
+      - 10.20.10.11/32
+      - 10.20.10.12/32
+
+rules:
+  - name: allow-internet-to-customer-portal-https
+    description: Publish customer portal.
+    owner: web-security-team
+    source_zones: [internet]
+    destination_zones: [dmz]
+    source_groups: [any_ipv4]
+    destination_groups: [web_servers]
+    services: [https]
+    applications: [customer_portal]
+    action: allow
+    environments: [dev, staging, prod]

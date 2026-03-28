@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated artifacts (kept out of version control; samples live in examples/)
+generated/config_output/*.txt
+generated/reports/*.md
+generated/reports/*.json
+generated/summaries/*.json
+!generated/config_output/.gitkeep
+!generated/reports/.gitkeep
+!generated/summaries/.gitkeep

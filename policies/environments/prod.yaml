@@ -1,0 +1,10 @@
+{
+  "environment": "prod",
+  "description": "Production environment with strict change and exposure controls.",
+  "policy_owner": "infrastructure-security",
+  "default_action": "deny",
+  "enabled_rule_sets": ["inbound_rules", "outbound_rules", "east_west_rules"],
+  "disabled_rules": ["allow-dev-temporary-ops-ssh"],
+  "approval_required": true,
+  "change_window": "Saturday 22:00-02:00 UTC"
+}

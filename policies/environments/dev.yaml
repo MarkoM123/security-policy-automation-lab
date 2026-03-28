@@ -1,0 +1,10 @@
+{
+  "environment": "dev",
+  "description": "Development environment for iterative testing and automation validation.",
+  "policy_owner": "devsecops-team",
+  "default_action": "deny",
+  "enabled_rule_sets": ["inbound_rules", "outbound_rules", "east_west_rules"],
+  "disabled_rules": [],
+  "approval_required": false,
+  "change_window": "Any business day"
+}
